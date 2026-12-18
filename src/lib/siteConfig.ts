@@ -70,8 +70,14 @@ export interface SiteConfig {
     headlineHighlight: string;
     headlineAfter: string;
     /** Status pill under the headline (highlight + suffix). */
-    pulseHighlight: string;
-    pulseSuffix: string;
+    /** Hero status pill, derived from the programme dates (see programmePhase). Before: "<n> days <suffix>". */
+    pulseDay: string;
+    pulseDays: string;
+    pulseBeforeSuffix: string;
+    /** During, on a date with no programme entry of its own. */
+    pulseDuringFallback: string;
+    pulseAfterHighlight: string;
+    pulseAfterSuffix: string;
     /** Hero image caption. */
     imageCaption: string;
     imageSub: string;
@@ -162,8 +168,12 @@ export const SITE: SiteConfig = {
     headlineBefore: "Feel the",
     headlineHighlight: "heat",
     headlineAfter: "of the streets.",
-    pulseHighlight: "La Plantà",
-    pulseSuffix: "in progress",
+    pulseDay: "day",
+    pulseDays: "days",
+    pulseBeforeSuffix: "until the festival",
+    pulseDuringFallback: "Festival in progress",
+    pulseAfterHighlight: "2026 festival",
+    pulseAfterSuffix: "complete — relive it on the map",
     imageCaption: "Plaça de l'Ajuntament",
     imageSub: "Falla Municipal 2026",
   },
@@ -194,7 +204,7 @@ export const SITE: SiteConfig = {
     idleLabel: "Mascletà Daily",
     idleTitle: "Next Explosion",
     liveLabel: "Happening Now",
-    liveTitle: "nit del foc",
+    liveTitle: "mascletà",
     liveBanner: "Valencia is Shaking",
     hour: 14,
     minute: 0,

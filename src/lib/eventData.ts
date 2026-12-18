@@ -26,7 +26,8 @@ export interface ScheduleEvent {
   /** Key into the SchedulePage icon map — icons stay components, not data. */
   icon: string;
   color: string;
-  isLive?: boolean;
+  /** How long the event counts as "live" after its start (defaults to DEFAULT_EVENT_MINUTES). */
+  durationMinutes?: number;
   hubId?: string;
 }
 

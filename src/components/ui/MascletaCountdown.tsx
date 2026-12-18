@@ -4,10 +4,13 @@ import { Timer, Fire, SpeakerHigh } from "@phosphor-icons/react";
 import { useLocation } from "react-router-dom";
 import { cn } from "@/utils/cn";
 import { SITE } from "@/lib/siteConfig";
-import { isLiveWindow, nextEventStart } from "@/lib/eventTime";
+import { isLiveWindow, nextProgrammeDailyStart, programmePhase } from "@/lib/eventTime";
+import { schedule } from "@/lib/eventData";
+
+const PROGRAMME_DATES = schedule.map((day) => day.date).sort();
 
 export function MascletaCountdown() {
-  const [timeLeft, setTimeData] = useState<{ hours: number; minutes: number; seconds: number } | null>(null);
+  const [timeLeft, setTimeData] = useState<{ days: number; hours: number; minutes: number; seconds: number } | null>(null);
   const [isLive, setIsLive] = useState(false);
   const location = useLocation();
   const isMap = location.pathname === "/map";
@@ -20,19 +23,31 @@ export function MascletaCountdown() {
       const now = new Date();
       const { timeZone, hour, minute, liveWindowMinutes } = SITE.countdown;
 
-      if (isLiveWindow(now, timeZone, hour, minute, liveWindowMinutes)) {
+      // Only during the programme: outside it a daily "next explosion" counter was counting
+      // down to a mascletà that does not happen (it showed all year round).
+      const inProgramme = programmePhase(now, PROGRAMME_DATES, timeZone).phase === "during";
+      if (inProgramme && isLiveWindow(now, timeZone, hour, minute, liveWindowMinutes)) {
         setIsLive(true);
         setTimeData(null);
         return;
       }
       setIsLive(false);
 
-      const diff = nextEventStart(now, timeZone, hour, minute).getTime() - now.getTime();
-      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const next = nextProgrammeDailyStart(
+        now, timeZone, hour, minute,
+        PROGRAMME_DATES[0], PROGRAMME_DATES[PROGRAMME_DATES.length - 1]
+      );
+      if (!next) {
+        setTimeData(null);
+        return;
+      }
+      const diff = next.getTime() - now.getTime();
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff / 3600000) % 24);
       const minutes = Math.floor((diff / 1000 / 60) % 60);
       const seconds = Math.floor((diff / 1000) % 60);
 
-      setTimeData({ hours, minutes, seconds });
+      setTimeData({ days, hours, minutes, seconds });
     };
     tick();
     const timer = setInterval(tick, 1000);
@@ -55,7 +70,9 @@ export function MascletaCountdown() {
         "fixed z-[90] pointer-events-none md:pointer-events-auto",
         isMap 
           ? "bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] right-3 md:right-6" 
-          : "bottom-24 right-6 md:bottom-10"
+          // On a phone a floating card over a scrolling page always covers something (the
+          // schedule's bookmark buttons, form fields). It only floats over the map there.
+          : "hidden md:block md:bottom-10 md:right-6"
       )}
     >
       <div className="glass rounded-[1.75rem] md:rounded-[2.5rem] p-3 md:p-8 flex flex-col gap-2 md:gap-4 md:min-w-[200px]">
@@ -84,6 +101,12 @@ export function MascletaCountdown() {
           <div className="flex items-center gap-2 justify-between">
             {timeLeft && (
               <div className="flex gap-1.5 items-baseline">
+                {timeLeft.days > 0 && (
+                  <>
+                    <span className="text-lg md:text-2xl font-display text-falla-ink">{timeLeft.days}</span>
+                    <span className="text-[10px] font-bold text-falla-ink/65 uppercase">d</span>
+                  </>
+                )}
                 <span className="text-lg md:text-2xl font-display text-falla-ink">{timeLeft.hours.toString().padStart(2, '0')}</span>
                 <span className="text-[10px] font-bold text-falla-ink/65 uppercase">h</span>
                 <span className="text-lg md:text-2xl font-display text-falla-ink">{timeLeft.minutes.toString().padStart(2, '0')}</span>

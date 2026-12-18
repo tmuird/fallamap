@@ -5,8 +5,27 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { SparklesCore } from "@/components/ui/sparkles";
 import { SITE } from "@/lib/siteConfig";
+import { schedule } from "@/lib/eventData";
+import { programmePhase } from "@/lib/eventTime";
+
+/** The hero status pill: countdown before the programme, today's day during it, a wrap-up after. */
+function festivalPulse(now: Date): { highlight: string; suffix: string } {
+  const phase = programmePhase(now, schedule.map((day) => day.date).sort(), SITE.countdown.timeZone);
+  if (phase.phase === "before") {
+    const unit = phase.daysUntil === 1 ? SITE.hero.pulseDay : SITE.hero.pulseDays;
+    return { highlight: `${phase.daysUntil} ${unit}`, suffix: SITE.hero.pulseBeforeSuffix };
+  }
+  if (phase.phase === "during") {
+    const day = schedule[phase.dayIndex];
+    return day
+      ? { highlight: day.day, suffix: day.subtitle }
+      : { highlight: SITE.hero.pulseDuringFallback, suffix: "" };
+  }
+  return { highlight: SITE.hero.pulseAfterHighlight, suffix: SITE.hero.pulseAfterSuffix };
+}
 
 export default function HomePage() {
+  const pulse = festivalPulse(new Date());
   // The particle field is decorative motion: absent entirely, not just slower.
   const prefersReducedMotion = useReducedMotion();
   return (
@@ -64,11 +83,11 @@ export default function HomePage() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.3 }}
-                className="flex items-center gap-2 px-4 py-1.5 bg-falla-paper/90 rounded-full border-2 border-falla-ink/15 shadow-sm mt-1 text-falla-ink"
+                className="glass flex items-center gap-2 px-4 py-1.5 rounded-full mt-1 text-falla-ink"
               >
                 <Sparkle size={14} weight="fill" className="text-falla-fire-ink animate-spin-slow" />
                 <span className="text-[10px] md:text-xs font-black uppercase tracking-widest text-falla-ink/70">
-                  <span className="text-falla-fire-ink">{SITE.hero.pulseHighlight}</span> {SITE.hero.pulseSuffix}
+                  <span className="text-falla-fire-ink">{pulse.highlight}</span> {pulse.suffix}
                 </span>
               </motion.div>
             </motion.div>

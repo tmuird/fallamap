@@ -93,3 +93,88 @@ export function nextEventStart(
   }
   return new Date(guess);
 }
+
+/** "YYYY-MM-DD" of `date` as seen in `timeZone`. */
+export function wallDate(date: Date, timeZone: string): string {
+  const w = wallClock(date, timeZone);
+  return `${w.year}-${String(w.month).padStart(2, "0")}-${String(w.day).padStart(2, "0")}`;
+}
+
+/**
+ * The instant at which the wall clock in `timeZone` reads `date` ("YYYY-MM-DD") at `time`
+ * ("HH:MM"). Same fixed-point correction as nextEventStart, so DST is handled.
+ */
+export function zonedInstant(date: string, time: string, timeZone: string): Date {
+  const [y, mo, d] = date.split("-").map(Number);
+  const [h, mi] = time.split(":").map(Number);
+  const want = Date.UTC(y, mo - 1, d, h, mi) / 60000;
+  let guess = want * 60000;
+  for (let i = 0; i < 3; i++) {
+    const residual = want - wallMinutes(wallClock(new Date(guess), timeZone));
+    if (residual === 0) break;
+    guess += residual * 60000;
+  }
+  return new Date(guess);
+}
+
+/** Default length of a programme event's "live" window when the data gives none. */
+export const DEFAULT_EVENT_MINUTES = 60;
+
+/** True while `now` is inside [start, start + durationMinutes) of a dated programme event. */
+export function isEventLive(
+  now: Date,
+  date: string,
+  time: string,
+  timeZone: string,
+  durationMinutes: number = DEFAULT_EVENT_MINUTES
+): boolean {
+  const start = zonedInstant(date, time, timeZone).getTime();
+  const t = now.getTime();
+  return t >= start && t < start + durationMinutes * 60000;
+}
+
+export type ProgrammePhase =
+  | { phase: "before"; daysUntil: number }
+  | { phase: "during"; dayIndex: number }
+  | { phase: "after" };
+
+/**
+ * Where `now` sits relative to a programme spanning `dates` (sorted "YYYY-MM-DD" strings),
+ * judged by the calendar date in the event's zone. `dayIndex` is -1 on a gap day inside the
+ * programme that has no entry of its own.
+ */
+export function programmePhase(now: Date, dates: string[], timeZone: string): ProgrammePhase {
+  if (dates.length === 0) return { phase: "after" };
+  const today = wallDate(now, timeZone);
+  const first = dates[0];
+  const last = dates[dates.length - 1];
+  if (today < first) {
+    const dayMs = 86400000;
+    const toUtcDay = (s: string) => {
+      const [y, m, d] = s.split("-").map(Number);
+      return Date.UTC(y, m - 1, d);
+    };
+    return { phase: "before", daysUntil: Math.round((toUtcDay(first) - toUtcDay(today)) / dayMs) };
+  }
+  if (today > last) return { phase: "after" };
+  return { phase: "during", dayIndex: dates.indexOf(today) };
+}
+
+/**
+ * The next daily `hour:minute` start that falls inside the programme (first..last date), or
+ * null once the last one has passed. Before the programme it is the first day's start.
+ */
+export function nextProgrammeDailyStart(
+  now: Date,
+  timeZone: string,
+  hour: number,
+  minute: number,
+  firstDate: string,
+  lastDate: string
+): Date | null {
+  const hhmm = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+  const firstStart = zonedInstant(firstDate, hhmm, timeZone);
+  if (now.getTime() < firstStart.getTime()) return firstStart;
+  const next = nextEventStart(now, timeZone, hour, minute);
+  return wallDate(next, timeZone) <= lastDate ? next : null;
+}
