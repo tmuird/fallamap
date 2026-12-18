@@ -88,7 +88,10 @@ const MapComponent = () => {
 
   const { isDarkMode } = useTheme();
   
-  const [fallasData, setFallasData] = useState<POI[]>([]);
+  // Seeded from the bundled dataset so markers paint on the first frame. The DB read below only
+  // overlays it: supabase-js retries failed reads with backoff (~8s against a dead host), and
+  // waiting on it left the map showing hubs only until the retries gave up.
+  const [fallasData, setFallasData] = useState<POI[]>(localFallas as POI[]);
   const [searchQuery, setSearchQuery] = useState("");
   const [filterMode, setFilterMode] = useState<'all' | 'visited' | 'special' | 'liked' | 'events'>('all');
   const [visitedNumbers, setVisitedNumbers] = useState<string[]>([]);
@@ -129,13 +132,11 @@ const MapComponent = () => {
         // Prefer live DB rows, overlaid per `number` onto the local dataset so
         // fields a DB row lacks (or predates) fall back to local values instead of
         // being silently dropped (AUDIT §3).
+        if (!fallas || fallas.length === 0) return;
         const localByNumber = new Map(localFallas.map(f => [f.number, f]));
-        const merged = (fallas && fallas.length > 0)
-          ? fallas.map(row => ({ ...(localByNumber.get(row.number) || {}), ...row }))
-          : localFallas;
-        setFallasData(merged as POI[]);
+        setFallasData(fallas.map(row => ({ ...(localByNumber.get(row.number) || {}), ...row })) as POI[]);
       } catch {
-        setFallasData(localFallas as POI[]);
+        // Keep the bundled dataset already on screen.
       }
     };
     fetchData();

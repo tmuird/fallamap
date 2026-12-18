@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
+import { useBackendStatus } from "@/lib/backendStatus";
 import { useUser } from "@clerk/react";
 
 /**
@@ -66,6 +67,10 @@ export function useCommunityContent(type: CommunityTargetType, id?: string) {
   const [comments, setComments] = useState<CommunityComment[]>([]);
   const [images, setImages] = useState<CommunityImage[]>([]);
   const [loading, setLoading] = useState(true);
+  // Known-offline: skip the reads entirely. supabase-js retries failed reads with backoff, so
+  // querying a dead host held the drawer in its loading state for 8-16s before the offline
+  // empty state appeared. Refetches automatically when the monitor sees the backend return.
+  const backendOffline = useBackendStatus() === "offline";
 
   useEffect(() => {
     // Reset per target so a target missing from the DB never inherits the
@@ -74,10 +79,13 @@ export function useCommunityContent(type: CommunityTargetType, id?: string) {
     setComments([]);
     setImages([]);
 
-    if (!id) {
+    if (!id || backendOffline) {
       setLoading(false);
       return;
     }
+
+    // A slow response for a previous target must not overwrite the current one.
+    let cancelled = false;
 
     const fetchDetails = async () => {
       setLoading(true);
@@ -95,6 +103,7 @@ export function useCommunityContent(type: CommunityTargetType, id?: string) {
           if (falla) key = falla.id;
         }
 
+        if (cancelled) return;
         if (!key) {
           setLoading(false);
           return;
@@ -117,6 +126,7 @@ export function useCommunityContent(type: CommunityTargetType, id?: string) {
             .neq("status", "rejected")
             .eq(column, key),
         ]);
+        if (cancelled) return;
 
         setComments(
           (commentResult.data || []).filter(
@@ -140,12 +150,15 @@ export function useCommunityContent(type: CommunityTargetType, id?: string) {
       } catch (err) {
         console.error("[useCommunityContent]", err);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchDetails();
-  }, [type, id, user?.id]);
+    return () => {
+      cancelled = true;
+    };
+  }, [type, id, user?.id, backendOffline]);
 
   // Writes key on the resolved row id for monuments, but hubs/events can write
   // off their stable ids directly (matching the old hooks' guards).
