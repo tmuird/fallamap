@@ -49,7 +49,7 @@ const PageFallback = () => (
 
 const AuthRouteFallback = () => (
   <div className="w-full flex-grow flex items-center justify-center px-4 pt-32 pb-16 md:pt-40" role="status" aria-label="Loading secure account page">
-    <div className="grid w-full max-w-4xl gap-8 rounded-[2rem] border-2 border-falla-ink bg-falla-paper p-8 shadow-solid md:grid-cols-2 md:p-12">
+    <div className="grid w-full max-w-4xl gap-8 rounded-[2rem] border border-falla-ink/10 bg-falla-paper p-8 shadow-solid md:grid-cols-2 md:p-12">
       <div className="space-y-4">
         <div className="h-3 w-28 animate-pulse rounded bg-falla-ink/10" />
         <div className="h-12 w-4/5 animate-pulse rounded bg-falla-ink/10" />

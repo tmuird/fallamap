@@ -77,7 +77,7 @@ export function MascletaCountdown() {
     >
       <div className="glass rounded-[1.75rem] md:rounded-[2.5rem] p-3 md:p-8 flex flex-col gap-2 md:gap-4 md:min-w-[200px]">
         <div className="flex items-center gap-3 md:gap-4">
-          <div className={`hidden md:flex w-10 h-10 rounded-2xl flex items-center justify-center border-2 ${isLive ? 'bg-falla-fire text-falla-on-fire border-falla-ink animate-pulse' : 'bg-falla-fire/10 text-falla-fire-ink border-falla-fire/20'}`}>
+          <div className={`hidden md:flex w-10 h-10 rounded-2xl flex items-center justify-center border-2 ${isLive ? 'bg-falla-fire text-falla-on-fire border-white/40 animate-pulse' : 'bg-falla-fire/10 text-falla-fire-ink border-falla-fire/20'}`}>
             {isLive ? <SpeakerHigh size={20} weight="fill" /> : <Timer size={20} weight="bold" />}
           </div>
           <div>

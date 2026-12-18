@@ -207,8 +207,10 @@ h2, h3, h4 {
 }
 
 /* --- Components --- */
+/* Was a solid ink outline (the neo-brutalist look). Now a faint hairline in the current ink, so
+   it flips with the theme. Inputs that need a 3:1 boundary set their own stronger colour. */
 .ink-border {
-  border-color: var(--falla-ink);
+  border-color: rgb(var(--falla-ink-rgb) / 0.12);
 }
 
 /* Liquid glass: translucent paper, strong blur + saturation, a hairline light edge and a
@@ -251,7 +253,7 @@ h2, h3, h4 {
 .brutal-pill {
   @apply rounded-full ink-border px-6 py-2.5 soft-shadow transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none active:translate-x-[2px] active:translate-y-[2px];
   background-color: var(--falla-paper);
-  border-width: 2px;
+  border-width: 1px;
 }
 
 /* --- Interactive Elements --- */

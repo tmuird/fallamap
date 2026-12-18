@@ -173,7 +173,7 @@ export const SITE: SiteConfig = {
     pulseBeforeSuffix: "until the festival",
     pulseDuringFallback: "Festival in progress",
     pulseAfterHighlight: "2026 festival",
-    pulseAfterSuffix: "complete — relive it on the map",
+    pulseAfterSuffix: "complete",
     imageCaption: "Plaça de l'Ajuntament",
     imageSub: "Falla Municipal 2026",
   },

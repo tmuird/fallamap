@@ -136,7 +136,7 @@ export function PassportView() {
                   className="bg-falla-paper ink-border rounded-3xl flex flex-col overflow-hidden soft-shadow-sm h-full group-hover:shadow-none transition-all border-2 relative"
                 >
                   {/* Square Background for Stamp */}
-                  <div className="aspect-square w-full relative bg-falla-sand overflow-hidden border-b-2 border-falla-ink">
+                  <div className="aspect-square w-full relative bg-falla-sand overflow-hidden border-b border-falla-ink/10">
                     {falla.topImage ? (
                       <Image 
                         src={falla.topImage} 

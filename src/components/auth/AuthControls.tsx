@@ -70,7 +70,7 @@ export function AuthField({
             "h-12 w-full rounded-xl border-2 bg-falla-paper px-4 text-sm font-semibold text-falla-ink",
             "placeholder:text-falla-ink/65 focus:outline-none focus-visible:ring-2 focus-visible:ring-falla-fire focus-visible:ring-offset-2 focus-visible:ring-offset-falla-paper",
             "disabled:opacity-50",
-            error ? "border-red-600" : "border-falla-ink/20 focus:border-falla-ink",
+            error ? "border-red-600" : "border-falla-ink/50 focus:border-falla-ink",
             trailing && "pr-12"
           )}
         />

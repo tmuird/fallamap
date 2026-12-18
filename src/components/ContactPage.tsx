@@ -68,7 +68,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
           {/* Info side */}
           <div className="md:col-span-5 space-y-8">
-            <Card className="bg-falla-fire text-falla-on-fire border-falla-ink border-2 shadow-solid">
+            <Card className="bg-falla-fire text-falla-on-fire border border-falla-ink/10 shadow-solid">
               <CardBody className="p-8">
                 <h2 className="text-4xl font-display mb-8 leading-none lowercase">{SITE.location.city}</h2>
                 <div className="space-y-8">
@@ -113,7 +113,7 @@ export default function ContactPage() {
 
           {/* Form side */}
           <div className="md:col-span-7">
-            <Card className="bg-falla-paper border-2 border-falla-ink soft-shadow">
+            <Card className="bg-falla-paper border border-falla-ink/10 soft-shadow">
               <CardBody className="p-8 md:p-12">
                 {submitted ? (
                   <motion.div
@@ -134,7 +134,7 @@ export default function ContactPage() {
                     </div>
                     <Button
                       variant="outline"
-                      className="border-2 border-falla-ink rounded-xl px-8 h-12 text-[10px] font-black uppercase tracking-widest shadow-solid-sm hover:shadow-none transition-all"
+                      className="border border-falla-ink/10 rounded-xl px-8 h-12 text-[10px] font-black uppercase tracking-widest shadow-solid-sm hover:shadow-none transition-all"
                       onClick={() => setSubmitted(false)}
                     >
                       Send another
@@ -155,7 +155,7 @@ export default function ContactPage() {
                           isRequired
                           classNames={{
                             inputWrapper:
-                              "bg-falla-paper rounded-2xl h-14 border-2 border-falla-ink/5 focus-within:border-falla-fire transition-all px-6 text-falla-ink",
+                              "bg-falla-paper rounded-2xl h-14 border border-falla-ink/50 focus-within:border-falla-fire transition-all px-6 text-falla-ink",
                             input: "text-sm font-bold text-falla-ink min-h-[44px]",
                           }}
                         />
@@ -173,7 +173,7 @@ export default function ContactPage() {
                           isRequired
                           classNames={{
                             inputWrapper:
-                              "bg-falla-paper rounded-2xl h-14 border-2 border-falla-ink/5 focus-within:border-falla-fire transition-all px-6 text-falla-ink",
+                              "bg-falla-paper rounded-2xl h-14 border border-falla-ink/50 focus-within:border-falla-fire transition-all px-6 text-falla-ink",
                             input: "text-sm font-bold text-falla-ink min-h-[44px]",
                           }}
                         />
@@ -192,7 +192,7 @@ export default function ContactPage() {
                         isRequired
                         classNames={{
                           inputWrapper:
-                            "bg-falla-paper rounded-[2rem] border-2 border-falla-ink/5 focus-within:border-falla-fire transition-all p-6 text-falla-ink",
+                            "bg-falla-paper rounded-[2rem] border border-falla-ink/50 focus-within:border-falla-fire transition-all p-6 text-falla-ink",
                           input: "text-base font-medium text-falla-ink",
                         }}
                       />
@@ -200,7 +200,7 @@ export default function ContactPage() {
                     <Button
                       type="submit"
                       isLoading={submitting}
-                      className="w-full h-16 rounded-2xl text-lg font-black uppercase tracking-widest group shadow-solid active:shadow-none bg-falla-fire text-falla-on-fire border-2 border-falla-ink"
+                      className="w-full h-16 rounded-2xl text-lg font-black uppercase tracking-widest group shadow-solid active:shadow-none bg-falla-fire text-falla-on-fire border border-falla-ink/10"
                       endContent={
                         !submitting && (
                           <PaperPlaneTilt

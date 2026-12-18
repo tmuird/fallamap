@@ -101,7 +101,7 @@ export default function HomePage() {
               <Link to="/map" className="flex-1 sm:flex-none">
                 <Button 
                   size="lg"
-                  className="bg-falla-fire text-falla-on-fire h-12 md:h-14 px-8 md:px-10 rounded-full text-sm md:text-base shadow-solid border-2 border-falla-ink flex items-center justify-center gap-2 w-full hover:translate-y-[-2px] hover:shadow-solid-lg hover:rotate-1 active:translate-y-0 transition-all group font-black uppercase tracking-widest"
+                  className="bg-falla-fire text-falla-on-fire h-12 md:h-14 px-8 md:px-10 rounded-full text-sm md:text-base shadow-solid border border-falla-ink/10 flex items-center justify-center gap-2 w-full hover:translate-y-[-2px] hover:shadow-solid-lg hover:rotate-1 active:translate-y-0 transition-all group font-black uppercase tracking-widest"
                 >
                   Explore Map 
                   <motion.div
@@ -117,7 +117,7 @@ export default function HomePage() {
                 <Button 
                   variant="outline"
                   size="lg"
-                  className="bg-falla-paper text-falla-ink h-12 md:h-14 px-8 rounded-full text-sm md:text-base shadow-solid border-2 border-falla-ink flex items-center justify-center gap-2 w-full hover:translate-y-[-2px] hover:shadow-solid-lg hover:-rotate-1 active:translate-y-0 transition-all font-black uppercase tracking-widest"
+                  className="bg-falla-paper text-falla-ink h-12 md:h-14 px-8 rounded-full text-sm md:text-base shadow-solid border border-falla-ink/10 flex items-center justify-center gap-2 w-full hover:translate-y-[-2px] hover:shadow-solid-lg hover:-rotate-1 active:translate-y-0 transition-all font-black uppercase tracking-widest"
                 >
                   {SITE.nav.program} <CalendarBlank size={20} weight="bold" />
                 </Button>

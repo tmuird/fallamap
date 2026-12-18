@@ -11,7 +11,7 @@ export default function ModerationDashboard() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-16"
         >
-          <div className="brutal-pill inline-block mb-6 bg-falla-paper border-falla-ink shadow-solid-sm px-4 py-1.5 border-2">
+          <div className="glass inline-block mb-6 rounded-full px-4 py-1.5">
             <span className="text-[10px] font-black uppercase tracking-[0.4em] text-falla-fire-ink flex items-center gap-2">
               Admin HQ
             </span>

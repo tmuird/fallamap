@@ -36,7 +36,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     if (this.state.hasError) {
       return (
         <div className="flex-grow flex flex-col items-center justify-center px-6 py-24 text-center">
-          <div className="w-full max-w-md bg-falla-paper border-2 border-falla-ink rounded-[2rem] shadow-solid p-10 flex flex-col items-center gap-6">
+          <div className="w-full max-w-md bg-falla-paper border border-falla-ink/10 rounded-[2rem] shadow-solid p-10 flex flex-col items-center gap-6">
             <div className="w-14 h-14 bg-falla-fire rounded-full ink-border" />
             <h1 className="font-display text-2xl uppercase tracking-widest text-falla-ink">
               Something broke
@@ -48,13 +48,13 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <div className="flex gap-3">
               <button
                 onClick={this.handleReload}
-                className="px-6 py-3 bg-falla-fire text-falla-on-fire border-2 border-falla-ink rounded-xl shadow-solid-sm active:scale-95 font-black text-xs uppercase tracking-widest transition-all"
+                className="px-6 py-3 bg-falla-fire text-falla-on-fire border border-falla-ink/10 rounded-xl shadow-solid-sm active:scale-95 font-black text-xs uppercase tracking-widest transition-all"
               >
                 Reload
               </button>
               <button
                 onClick={this.handleGoHome}
-                className="px-6 py-3 bg-falla-paper text-falla-ink border-2 border-falla-ink rounded-xl shadow-solid-sm active:scale-95 font-black text-xs uppercase tracking-widest transition-all"
+                className="px-6 py-3 bg-falla-paper text-falla-ink border border-falla-ink/10 rounded-xl shadow-solid-sm active:scale-95 font-black text-xs uppercase tracking-widest transition-all"
               >
                 Go home
               </button>

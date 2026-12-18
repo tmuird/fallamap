@@ -71,7 +71,7 @@ export function ImageReview() {
 
   if (!isAdmin) {
     return (
-      <div className="p-8 text-center bg-falla-paper ink-border rounded-3xl border-2 border-falla-ink">
+      <div className="p-8 text-center bg-falla-paper rounded-3xl border border-falla-ink/10">
         <ShieldCheck size={48} weight="thin" className="mx-auto mb-4 text-falla-fire-ink" />
         <h2 className="font-display text-2xl text-falla-ink mb-2">Access Denied</h2>
         <p className="text-sm font-medium opacity-60 text-falla-ink">{SITE.admin.accessDenied}</p>

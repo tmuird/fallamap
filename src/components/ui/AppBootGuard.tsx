@@ -15,14 +15,14 @@ function BootFailureCard({ error }: { error: unknown }) {
   const copy = describeBootFailure(error);
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-falla-paper px-6 py-24">
-      <div className="w-full max-w-md bg-falla-paper border-2 border-falla-ink rounded-[2rem] shadow-solid p-10 flex flex-col items-center gap-6 text-center">
+      <div className="w-full max-w-md bg-falla-paper border border-falla-ink/10 rounded-[2rem] shadow-solid p-10 flex flex-col items-center gap-6 text-center">
         <div className="w-14 h-14 bg-falla-fire rounded-full ink-border" />
         <h1 className="font-display text-2xl uppercase tracking-widest text-falla-ink">{copy.title}</h1>
         <p className="text-sm font-bold text-falla-ink/65 leading-relaxed">{copy.body}</p>
         {copy.canRetry && (
           <button
             onClick={() => window.location.reload()}
-            className="px-6 py-3 bg-falla-fire text-falla-on-fire border-2 border-falla-ink rounded-xl shadow-solid-sm active:scale-95 font-black text-xs uppercase tracking-widest transition-all"
+            className="px-6 py-3 bg-falla-fire text-falla-on-fire border border-falla-ink/10 rounded-xl shadow-solid-sm active:scale-95 font-black text-xs uppercase tracking-widest transition-all"
           >
             Reload
           </button>
@@ -66,7 +66,7 @@ function BootFallback() {
   const copy = bootStatusCopy(BOOT_SLOW_MS);
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-falla-paper px-6 py-24" role="status">
-      <div className="w-full max-w-md bg-falla-paper border-2 border-falla-ink rounded-[2rem] shadow-solid p-10 flex flex-col items-center gap-6 text-center">
+      <div className="w-full max-w-md bg-falla-paper border border-falla-ink/10 rounded-[2rem] shadow-solid p-10 flex flex-col items-center gap-6 text-center">
         <div className="w-14 h-14 rounded-full bg-falla-fire/20 border-2 border-falla-fire flex items-center justify-center">
           <div className="w-6 h-6 bg-falla-fire rounded-full animate-pulse" />
         </div>
@@ -74,7 +74,7 @@ function BootFallback() {
         <p className="text-sm font-bold text-falla-ink/65 leading-relaxed">{copy.body}</p>
         <button
           onClick={() => window.location.reload()}
-          className="px-6 py-3 bg-falla-fire text-falla-on-fire border-2 border-falla-ink rounded-xl shadow-solid-sm active:scale-95 font-black text-xs uppercase tracking-widest transition-all"
+          className="px-6 py-3 bg-falla-fire text-falla-on-fire border border-falla-ink/10 rounded-xl shadow-solid-sm active:scale-95 font-black text-xs uppercase tracking-widest transition-all"
         >
           Retry
         </button>

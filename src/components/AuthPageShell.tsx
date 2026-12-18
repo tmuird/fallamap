@@ -19,7 +19,7 @@ export default function AuthPageShell({ mode, children }: AuthPageShellProps) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
-        className="grid w-full min-w-0 max-w-5xl overflow-hidden rounded-[2rem] border-2 border-falla-ink bg-falla-paper shadow-solid md:grid-cols-[0.9fr_1.1fr]"
+        className="grid w-full min-w-0 max-w-5xl overflow-hidden rounded-[2rem] border border-falla-ink/10 bg-falla-paper shadow-solid md:grid-cols-[0.9fr_1.1fr]"
       >
         {/* Both grid children need `min-w-0`: a grid item defaults to min-width:auto, so
             Clerk's card (min-content ≈350px) used to force this column wider than a

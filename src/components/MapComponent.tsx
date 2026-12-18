@@ -540,7 +540,7 @@ const MapComponent = () => {
       <h1 className="sr-only">{SITE.nav.map} — {SITE.brand.name}</h1>
       {mapUnavailable ? (
         <div className="w-full h-full z-0 flex items-center justify-center bg-falla-paper dark:bg-zinc-950 p-6">
-          <div className="max-w-md w-full bg-falla-paper dark:bg-zinc-900 border-2 border-falla-ink dark:border-white/80 rounded-[2rem] shadow-solid p-8 flex flex-col items-center gap-4 text-center">
+          <div className="max-w-md w-full bg-falla-paper dark:bg-zinc-900 border border-falla-ink/10 dark:border-white/10 rounded-[2rem] shadow-solid p-8 flex flex-col items-center gap-4 text-center">
             <div className="w-12 h-12 bg-falla-fire rounded-full ink-border" />
             <h2 className="font-display text-xl uppercase tracking-widest text-falla-ink dark:text-white">
               Map unavailable
@@ -758,7 +758,7 @@ const MapComponent = () => {
             
             <motion.div 
               layoutId="poi-card"
-              className="w-full h-full md:max-w-5xl bg-falla-paper rounded-t-[3rem] md:rounded-[3rem] border-x-2 border-t-2 md:border-2 border-falla-ink shadow-solid flex flex-col overflow-hidden pointer-events-auto relative"
+              className="w-full h-full md:max-w-5xl bg-falla-paper rounded-t-[3rem] md:rounded-[3rem] border-x border-t md:border border-falla-ink/10 shadow-solid flex flex-col overflow-hidden pointer-events-auto relative"
             >
               {selectedPOI && (
                 <div className="flex-1 overflow-hidden">

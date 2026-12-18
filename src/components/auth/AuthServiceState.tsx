@@ -37,7 +37,7 @@ export function AuthServiceLoading() {
       <button
         type="button"
         onClick={() => window.location.reload()}
-        className="w-full rounded-xl border-2 border-falla-ink bg-falla-fire px-5 py-3 text-xs font-black uppercase tracking-widest text-falla-on-fire shadow-solid-sm transition-all active:scale-95"
+        className="w-full rounded-xl border border-falla-ink/10 bg-falla-fire px-5 py-3 text-xs font-black uppercase tracking-widest text-falla-on-fire shadow-solid-sm transition-all active:scale-95"
       >
         Reload
       </button>

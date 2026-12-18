@@ -408,13 +408,13 @@ function EventCommunityHub({ event, dayDate }: { event: ScheduleEvent; dayDate: 
                 }}
                 placeholder={isSignedIn ? "Join the discussion..." : "Sign in to share a note..."}
                 disabled={!isSignedIn}
-                className="flex-1 bg-falla-paper border-2 border-falla-ink rounded-xl px-5 py-3 text-sm font-bold placeholder:text-falla-ink/65 focus:outline-none focus:border-falla-fire transition-all disabled:opacity-50"
+                className="flex-1 bg-falla-paper border border-falla-ink/50 rounded-xl px-5 py-3 text-sm font-bold placeholder:text-falla-ink/65 focus:outline-none focus:border-falla-fire transition-all disabled:opacity-50"
               />
               <Button
                 isIconOnly
                 onClick={handleCommentSubmit}
                 disabled={!newComment.trim() || !isSignedIn}
-                className="w-12 h-12 bg-falla-fire text-falla-on-fire border-2 border-falla-ink shadow-solid hover:shadow-none transition-all rounded-xl shrink-0"
+                className="w-12 h-12 bg-falla-fire text-falla-on-fire border border-falla-ink/10 shadow-solid hover:shadow-none transition-all rounded-xl shrink-0"
               >
                 <PaperPlaneRight size={20} weight="bold" />
               </Button>
@@ -427,7 +427,7 @@ function EventCommunityHub({ event, dayDate }: { event: ScheduleEvent; dayDate: 
       <div className="mt-16 flex flex-wrap gap-4 border-t-2 border-falla-ink/5 pt-12">
         <Button
           onClick={handleAddToCalendar}
-          className="h-14 min-w-[200px] flex-1 rounded-xl border-2 border-falla-ink bg-falla-fire text-falla-on-fire shadow-solid transition-all hover:shadow-none"
+          className="h-14 min-w-[200px] flex-1 rounded-xl border border-falla-ink/10 bg-falla-fire text-falla-on-fire shadow-solid transition-all hover:shadow-none"
           startContent={<CalendarPlus size={20} weight="bold" />}
         >
           Add to Calendar
@@ -650,7 +650,7 @@ export default function SchedulePage() {
         </motion.div>
 
         <div className="mb-4 flex justify-center">
-          <div role="group" aria-label="Schedule view" className="inline-flex gap-1 rounded-full border-2 border-falla-ink bg-falla-sand/20 p-1 shadow-solid-sm">
+          <div role="group" aria-label="Schedule view" className="inline-flex gap-1 rounded-full border border-falla-ink/10 bg-falla-sand/20 p-1 shadow-solid-sm">
             <button
               type="button"
               aria-pressed={!showMyPlan}
@@ -680,7 +680,7 @@ export default function SchedulePage() {
         {/* Sticky day selector */}
         {!showMyPlan && (
           <div className="sticky under-chrome z-40 mb-[var(--section-gap)] py-3 bg-falla-paper/80 backdrop-blur-md flex justify-center">
-            <div className="flex bg-falla-sand/20 p-1.5 rounded-[2rem] border-2 border-falla-ink shadow-solid-sm overflow-x-auto scrollbar-hide max-w-full">
+            <div className="flex bg-falla-sand/20 p-1.5 rounded-[2rem] border border-falla-ink/10 shadow-solid-sm overflow-x-auto scrollbar-hide max-w-full">
               {schedule.map((day) => (
                 <button
                 key={day.id}
@@ -688,7 +688,7 @@ export default function SchedulePage() {
                 className={cn(
                   "px-6 md:px-10 py-3 rounded-full text-[10px] md:text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap",
                   selectedDayId === day.id
-                    ? "bg-falla-fire text-falla-on-fire shadow-solid-sm border-2 border-falla-ink translate-y-[-2px]"
+                    ? "bg-falla-fire text-falla-on-fire shadow-solid-sm"
                     : "text-falla-ink/65 hover:text-falla-ink"
                 )}
               >
@@ -705,7 +705,7 @@ export default function SchedulePage() {
             {sharedPlanIds.length > 0 && unsavedSharedPlanIds.length > 0 && !dismissedSharedPlan && (
               <div
                 role="status"
-                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-falla-ink bg-falla-sand/20 p-5"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-falla-ink/10 bg-falla-sand/20 p-5"
               >
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-falla-fire-ink">
@@ -719,7 +719,7 @@ export default function SchedulePage() {
                 <div className="flex items-center gap-4">
                   <Button
                     onClick={handleAddSharedPlan}
-                    className="rounded-xl border-2 border-falla-ink shadow-solid hover:shadow-none"
+                    className="rounded-xl border border-falla-ink/10 shadow-solid hover:shadow-none"
                   >
                     Add to My Plan
                   </Button>
@@ -743,7 +743,7 @@ export default function SchedulePage() {
                   <Button
                     onClick={handleDownloadPlan}
                     startContent={<CalendarPlus size={18} weight="bold" />}
-                    className="rounded-xl border-2 border-falla-ink shadow-solid hover:shadow-none"
+                    className="rounded-xl border border-falla-ink/10 shadow-solid hover:shadow-none"
                   >
                     Download calendar
                   </Button>
@@ -820,7 +820,7 @@ export default function SchedulePage() {
                     >
                       <motion.div
                         layoutId={`node-${event.id}`}
-                        className="absolute left-[13px] md:left-[37px] top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-falla-paper border-[3px] border-falla-ink flex items-center justify-center z-10 group-hover:scale-125 transition-all duration-300 shadow-solid-sm group-hover:border-falla-fire"
+                        className="absolute left-[13px] md:left-[37px] top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-falla-paper border-2 border-falla-ink/60 flex items-center justify-center z-10 group-hover:scale-125 transition-all duration-300 shadow-solid-sm group-hover:border-falla-fire"
                       >
                         <div
                           className={cn(
@@ -918,7 +918,7 @@ export default function SchedulePage() {
               <Drawer.Description className="sr-only">
                 {selectedEvent?.description ?? "Details for this schedule event."}
               </Drawer.Description>
-              <div className="w-full max-w-5xl bg-falla-paper rounded-t-[3rem] border-x-2 border-t-2 border-falla-ink shadow-solid flex flex-col max-h-[92vh] overflow-hidden">
+              <div className="w-full max-w-5xl bg-falla-paper rounded-t-[3rem] border-x border-t border-falla-ink/10 shadow-solid flex flex-col max-h-[92vh] overflow-hidden">
                 <div className="mx-auto w-12 h-1.5 flex-shrink-0 rounded-full bg-falla-ink/10 my-4" />
 
                 {selectedEvent && (

@@ -248,7 +248,7 @@ export function FallaDetails({ falla, className, onNext, onPrev, onClose, onInte
     )}>
       <div className={cn("flex flex-col w-full h-full bg-falla-paper relative overflow-hidden", className)}>
         {/* DESIGN: Glassmorphism Header */}
-        <header className="p-4 md:p-8 pb-6 border-b-2 border-falla-ink bg-falla-paper/80 backdrop-blur-xl sticky top-0 z-40 flex flex-col gap-3 shrink-0">
+        <header className="p-4 md:p-8 pb-6 border-b border-falla-ink/10 bg-falla-paper/80 backdrop-blur-xl sticky top-0 z-40 flex flex-col gap-3 shrink-0">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-3">
@@ -279,7 +279,7 @@ export function FallaDetails({ falla, className, onNext, onPrev, onClose, onInte
                 animate={{ opacity: 1, x: 0 }}
                 className={cn(
                   "px-4 py-1.5 shadow-solid-sm text-[10px] font-black border-2 rounded-xl flex items-center justify-center gap-2 ml-2",
-                  falla.is_hub ? "bg-falla-fire text-falla-on-fire border-falla-ink" : "bg-falla-sand/20 text-falla-ink border-falla-ink"
+                  falla.is_hub ? "bg-falla-fire text-falla-on-fire border-white/30" : "bg-falla-sand/20 text-falla-ink border-falla-ink/15"
                 )}
               >
                 {falla.is_hub ? <CalendarBlank size={14} weight="bold" /> : <Flame size={14} weight="bold" />}
@@ -341,7 +341,7 @@ export function FallaDetails({ falla, className, onNext, onPrev, onClose, onInte
               initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3, ease: "circOut" }}
               className="flex flex-col lg:flex-row w-full min-h-full relative z-10"
             >
-              <div className="w-full lg:w-1/2 h-[35vh] md:h-[45vh] lg:h-[calc(100vh-300px)] lg:sticky lg:top-0 bg-zinc-900 border-b-2 lg:border-b-0 lg:border-r-2 border-falla-ink overflow-hidden relative shrink-0">
+              <div className="w-full lg:w-1/2 h-[35vh] md:h-[45vh] lg:h-[calc(100vh-300px)] lg:sticky lg:top-0 bg-zinc-900 border-b lg:border-b-0 lg:border-r border-falla-ink/10 overflow-hidden relative shrink-0">
                 {images.length > 0 ? (
                   <div className="w-full h-full relative">
                     <div className={cn("w-full h-full", !isSignedIn && "blur-xl grayscale pointer-events-none")}>
@@ -389,7 +389,7 @@ export function FallaDetails({ falla, className, onNext, onPrev, onClose, onInte
                 )}
               </div>
 
-              <div className="w-full lg:w-1/2 p-6 md:p-10 lg:p-12 flex flex-col bg-falla-paper min-h-[400px] relative border-l-0 lg:border-l-2 border-falla-ink">
+              <div className="w-full lg:w-1/2 p-6 md:p-10 lg:p-12 flex flex-col bg-falla-paper min-h-[400px] relative border-l-0 lg:border-l border-falla-ink/10">
                 {falla.description && (
                   <div className="mb-12 p-6 rounded-[2rem] bg-falla-fire/5 border-2 border-falla-fire/10">
                     <p className="text-xs font-black uppercase tracking-widest text-falla-fire-ink mb-2 flex items-center gap-2"><MapPin weight="bold" /> About this location</p>
