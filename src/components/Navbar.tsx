@@ -90,9 +90,9 @@ export default function AppNavbar() {
           double-stacking backdrop-filter is what made the pill flicker on scroll. */}
       <motion.div 
         className={cn(
-          "w-full transition-colors duration-200 ease-out shadow-solid pointer-events-auto flex flex-col overflow-hidden relative border-2 border-falla-ink rounded-[1.5rem] md:rounded-[2.5rem]",
+          "glass w-full transition-colors duration-200 ease-out pointer-events-auto flex flex-col overflow-hidden relative rounded-[1.5rem] md:rounded-[2.5rem]",
           NAVBAR_FROSTED_SURFACE,
-          scrolled || isMenuOpen ? "bg-falla-paper/95" : "bg-falla-paper/80"
+          scrolled || isMenuOpen ? "!bg-falla-paper/90" : ""
         )}
       >
         <Navbar 
@@ -110,7 +110,7 @@ export default function AppNavbar() {
             <Button
               isIconOnly
               variant="neutral"
-              className="sm:hidden w-11 h-11 flex items-center justify-center rounded-full ink-border bg-falla-paper shadow-solid-sm active:shadow-none transition-all p-0 flex-shrink-0 relative overflow-hidden border-2"
+              className="sm:hidden w-11 h-11 flex items-center justify-center rounded-full glass active:scale-95 transition-all p-0 flex-shrink-0 relative overflow-hidden"
               onClick={() => {
                 if (navigator.vibrate) navigator.vibrate(50);
                 setIsMenuOpen(!isMenuOpen);
@@ -210,7 +210,7 @@ export default function AppNavbar() {
                       variant="neutral"
                       size="sm"
                       isIconOnly
-                      className="w-11 h-11 flex-shrink-0 rounded-full border-2 active:scale-95 shadow-solid-sm hover:shadow-none transition-all"
+                      className="w-11 h-11 flex-shrink-0 rounded-full glass active:scale-95 transition-all"
                       aria-label="Journey"
                     >
                       <Fingerprint size={16} weight="bold" className="text-falla-fire-ink" />
@@ -223,7 +223,7 @@ export default function AppNavbar() {
                         variant="default"
                         size="sm"
                         isIconOnly
-                        className="w-11 h-11 flex-shrink-0 rounded-full border-2 active:scale-95 shadow-solid-sm hover:shadow-none transition-all"
+                        className="w-11 h-11 flex-shrink-0 rounded-full glass active:scale-95 transition-all"
                         aria-label="Admin"
                       >
                         <ShieldCheck size={16} weight="bold" />
@@ -232,7 +232,7 @@ export default function AppNavbar() {
                   )}
                   
                   {/* Profile Pill Wrapper */}
-                  <div className="rounded-full p-0.5 md:p-1 bg-falla-paper shadow-solid-sm border-2 border-falla-ink overflow-hidden hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all cursor-pointer flex items-center justify-center h-11 w-11 flex-shrink-0 active:scale-95">
+                  <div className="rounded-full p-0.5 md:p-1 glass overflow-hidden transition-all cursor-pointer flex items-center justify-center h-11 w-11 flex-shrink-0 active:scale-95">
                     <UserButton 
                       appearance={{ 
                         elements: { 
@@ -258,7 +258,7 @@ export default function AppNavbar() {
                   <Link to="/sign-up" className="flex-shrink-0" onClick={() => { if (navigator.vibrate) navigator.vibrate(30); }}>
                     <Button 
                       size="sm" 
-                      className="bg-falla-fire text-falla-on-fire font-black uppercase tracking-widest text-[8px] md:text-[10px] rounded-lg md:rounded-xl px-3 md:px-8 h-11 ink-border shadow-solid active:shadow-none transition-all border-1.5 md:border-2 flex-shrink-0 active:scale-95"
+                      className="bg-falla-fire text-falla-on-fire font-black uppercase tracking-widest text-[8px] md:text-[10px] rounded-full px-4 md:px-8 h-11 border border-white/40 shadow-solid-sm transition-all flex-shrink-0 active:scale-95"
                     >
                       {SITE.nav.join}
                     </Button>

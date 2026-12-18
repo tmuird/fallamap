@@ -562,13 +562,13 @@ const MapComponent = () => {
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           className={cn(
-            "bg-falla-paper/90 dark:bg-zinc-950/90 backdrop-blur-md border-2 border-falla-ink shadow-solid pointer-events-auto transition-all duration-300 overflow-hidden flex flex-col md:mt-12",
+            "glass pointer-events-auto transition-all duration-300 overflow-hidden flex flex-col md:mt-12",
             "rounded-[2rem] md:rounded-[2.5rem]"
           )}
         >
           <div className="p-2 md:p-3 flex flex-col gap-2 md:gap-3 shrink-0 z-20 bg-transparent">
             <div className="flex items-center gap-2 md:gap-3 h-11 md:h-12">
-              <div className="flex-1 flex items-center relative text-falla-ink bg-falla-ink/5 dark:bg-white/5 rounded-[1.25rem] border border-transparent focus-within:border-falla-fire/30 transition-all px-3 md:px-4 h-full overflow-hidden">
+              <div className="flex-1 flex items-center relative text-falla-ink glass-inset rounded-[1.25rem] border border-transparent focus-within:border-falla-fire/30 transition-all px-3 md:px-4 h-full overflow-hidden">
                 <MagnifyingGlass size={18} weight="bold" className="opacity-30 shrink-0 md:size-[22px]" />
                 <input
                   ref={searchInputRef}
@@ -639,7 +639,7 @@ const MapComponent = () => {
                 aria-label="Find my location"
                 title="Find my location"
                 onClick={handleGeolocateUser} 
-                className="h-11 w-11 md:h-12 md:w-12 rounded-[1.25rem] text-falla-ink bg-falla-paper ink-border shadow-solid-sm transition-all shrink-0 border-2 active:scale-95"
+                className="h-11 w-11 md:h-12 md:w-12 rounded-[1.25rem] text-falla-ink glass transition-all shrink-0 active:scale-95"
               >
                 <Target size={22} weight="bold" />
               </Button>
@@ -647,7 +647,7 @@ const MapComponent = () => {
 
             <div className="flex items-center justify-between px-1 pb-1 pt-2 md:pt-3 relative">
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[1px] bg-falla-ink/10 dark:bg-white/10" />
-              <div className="flex flex-wrap gap-1.5 md:gap-2 justify-center w-full">
+              <div className="flex gap-1.5 md:gap-2 justify-start sm:justify-center w-full overflow-x-auto scrollbar-hide">
                 {([
                   { id: 'all', label: 'All' },
                   { id: 'events', label: 'Events', icon: <CalendarBlank size={12} weight="fill" /> },
@@ -667,7 +667,7 @@ const MapComponent = () => {
                     onClick={() => setFilterMode(mode.id)}
                     startContent={mode.icon}
                     className={cn(
-                      "h-11 sm:h-9 rounded-full px-3 md:px-4 text-[9px] md:text-[11px] font-black uppercase transition-all flex-grow sm:flex-grow-0 min-w-0 active:scale-95", 
+                      "h-11 sm:h-9 rounded-full px-3 md:px-4 text-[9px] md:text-[11px] font-black uppercase transition-all shrink-0 active:scale-95", 
                       filterMode === mode.id ? "bg-falla-fire text-falla-on-fire shadow-none border-falla-fire" : "text-falla-ink/65 hover:bg-falla-ink/5"
                     )}
                   >

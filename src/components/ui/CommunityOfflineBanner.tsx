@@ -43,16 +43,11 @@ export function CommunityOfflineBanner() {
   if (status !== "offline") return null;
 
   return (
-    <div
-      ref={bannerRef}
-      role="status"
-      className="w-full bg-falla-fire/10 border-b-2 border-falla-fire/30 text-falla-ink mt-[var(--nav-h)]"
-    >
-      <div className="max-w-7xl mx-auto px-4 py-2 flex items-center justify-center gap-3 text-center">
-        <CloudSlash size={18} weight="bold" className="text-falla-fire-ink shrink-0" />
-        <p className="text-[10px] font-black uppercase tracking-[0.25em] leading-relaxed">
-          Community features offline — comments, photos &amp; likes are
-          unavailable right now. Map &amp; schedule still work.
+    <div ref={bannerRef} role="status" className="w-full mt-[var(--nav-h)] px-3 md:px-12 pt-2 pb-1">
+      <div className="glass max-w-xl mx-auto rounded-full px-4 py-1.5 flex items-center justify-center gap-2 text-center text-falla-ink">
+        <CloudSlash size={16} weight="bold" className="text-falla-fire-ink shrink-0" />
+        <p className="text-[10px] font-bold uppercase tracking-[0.12em] leading-snug">
+          Community offline<span className="hidden sm:inline"> — map &amp; schedule still work</span>
         </p>
       </div>
     </div>

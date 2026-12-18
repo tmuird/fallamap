@@ -54,13 +54,13 @@ export function MascletaCountdown() {
       className={cn(
         "fixed z-[90] pointer-events-none md:pointer-events-auto",
         isMap 
-          ? "bottom-6 right-6" 
+          ? "bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] right-3 md:right-6" 
           : "bottom-24 right-6 md:bottom-10"
       )}
     >
-      <div className="bg-falla-paper/90 backdrop-blur-md ink-border shadow-solid rounded-[2.5rem] p-6 md:p-8 flex flex-col gap-4 min-w-[200px]">
-        <div className="flex items-center gap-4">
-          <div className={`w-10 h-10 rounded-2xl flex items-center justify-center border-2 ${isLive ? 'bg-falla-fire text-falla-on-fire border-falla-ink animate-pulse' : 'bg-falla-fire/10 text-falla-fire-ink border-falla-fire/20'}`}>
+      <div className="glass rounded-[1.75rem] md:rounded-[2.5rem] p-3 md:p-8 flex flex-col gap-2 md:gap-4 md:min-w-[200px]">
+        <div className="flex items-center gap-3 md:gap-4">
+          <div className={`hidden md:flex w-10 h-10 rounded-2xl flex items-center justify-center border-2 ${isLive ? 'bg-falla-fire text-falla-on-fire border-falla-ink animate-pulse' : 'bg-falla-fire/10 text-falla-fire-ink border-falla-fire/20'}`}>
             {isLive ? <SpeakerHigh size={20} weight="fill" /> : <Timer size={20} weight="bold" />}
           </div>
           <div>
@@ -84,11 +84,11 @@ export function MascletaCountdown() {
           <div className="flex items-center gap-2 justify-between">
             {timeLeft && (
               <div className="flex gap-1.5 items-baseline">
-                <span className="text-2xl font-display text-falla-ink">{timeLeft.hours.toString().padStart(2, '0')}</span>
+                <span className="text-lg md:text-2xl font-display text-falla-ink">{timeLeft.hours.toString().padStart(2, '0')}</span>
                 <span className="text-[10px] font-bold text-falla-ink/65 uppercase">h</span>
-                <span className="text-2xl font-display text-falla-ink">{timeLeft.minutes.toString().padStart(2, '0')}</span>
+                <span className="text-lg md:text-2xl font-display text-falla-ink">{timeLeft.minutes.toString().padStart(2, '0')}</span>
                 <span className="text-[10px] font-bold text-falla-ink/65 uppercase">m</span>
-                <span className="text-2xl font-display text-falla-fire-ink">{timeLeft.seconds.toString().padStart(2, '0')}</span>
+                <span className="text-lg md:text-2xl font-display text-falla-fire-ink">{timeLeft.seconds.toString().padStart(2, '0')}</span>
                 <span className="text-[10px] font-bold text-falla-fire-ink uppercase">s</span>
               </div>
             )}
