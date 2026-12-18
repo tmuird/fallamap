@@ -36,6 +36,7 @@ import { schedule, type ScheduleEvent } from "@/lib/eventData";
 import { SITE } from "@/lib/siteConfig";
 import { getSavedEventStorageKey, buildSavedEventGroups, readSavedEventIdsFromStorage, toggleSavedEventInStorage } from "@/lib/savedEvents";
 import { buildIcsCalendar, buildIcsPlanQuery, parseIcsPlanIds } from "@/lib/ics";
+import { isEventLive, programmePhase } from "@/lib/eventTime";
 
 // ─── Event icons — names live in official_events.json, components stay here ──
 const EVENT_ICONS: Record<string, typeof Flame> = {
@@ -449,11 +450,24 @@ function EventCommunityHub({ event, dayDate }: { event: ScheduleEvent; dayDate: 
 const SAVED_EVENT_STORAGE_KEY = getSavedEventStorageKey(SITE.event.fileSlug);
 const ALL_SCHEDULE_EVENT_IDS = schedule.flatMap((day) => day.events.map((event) => event.id));
 
+/** Today's programme day while the festival runs; otherwise its first day. */
+function defaultDayId(now: Date): string {
+  const phase = programmePhase(now, schedule.map((day) => day.date), SITE.countdown.timeZone);
+  if (phase.phase === "during" && phase.dayIndex >= 0) return schedule[phase.dayIndex].id;
+  return schedule[0]?.id ?? "";
+}
+
 export default function SchedulePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedDayId, setSelectedDayId] = useState(
-    searchParams.get("day") || "mar-19"
+    () => searchParams.get("day") || defaultDayId(new Date())
   );
+  // Re-evaluated every 30s so "Live" badges switch on and off without a reload.
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 30000);
+    return () => clearInterval(timer);
+  }, []);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   // Focus management for the event drawer, done explicitly because Radix does neither half
   // correctly here. Opening: nothing moved focus into the dialog, so a keyboard user's next
@@ -792,7 +806,9 @@ export default function SchedulePage() {
                     <div className="h-[2px] flex-1 bg-falla-ink/5" />
                   </div>
 
-                  {dayGroup.events.map((event, index) => (
+                  {dayGroup.events.map((event, index) => {
+                    const live = isEventLive(now, dayGroup.date, event.time, SITE.countdown.timeZone, event.durationMinutes);
+                    return (
                     <motion.div
                       key={event.id}
                       layout
@@ -809,7 +825,7 @@ export default function SchedulePage() {
                         <div
                           className={cn(
                             "w-1.5 h-1.5 rounded-full transition-all duration-300",
-                            event.isLive
+                            live
                               ? "bg-falla-fire animate-pulse scale-150"
                               : "bg-falla-ink group-hover:bg-falla-fire"
                           )}
@@ -821,21 +837,21 @@ export default function SchedulePage() {
                           type="button"
                           onClick={() => handleEventClick(event, dayGroup.id)}
                           aria-label={`View details for ${event.title}`}
-                          className="flex min-w-0 flex-1 items-center gap-6 rounded-2xl px-4 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-falla-fire md:px-8"
+                          className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-3 py-4 text-left md:gap-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-falla-fire md:px-8"
                         >
-                          <div className="w-16 shrink-0 md:w-24">
-                            <span className="text-xl font-black text-falla-ink/65 transition-colors group-hover:text-falla-ink md:text-2xl">
+                          <div className="w-12 shrink-0 md:w-24">
+                            <span className="text-base font-black text-falla-ink/65 transition-colors group-hover:text-falla-ink md:text-2xl">
                               {event.time}
                             </span>
                           </div>
 
                           <div className="min-w-0 flex-1">
-                            <div className="mb-1 flex items-center gap-3">
-                              <h3 className="truncate text-xl font-display leading-tight lowercase text-falla-ink transition-colors group-hover:text-falla-fire-ink md:text-3xl">
+                            <div className="mb-1 flex items-start gap-2 md:items-center md:gap-3">
+                              <h3 className="min-w-0 line-clamp-2 text-lg font-display md:truncate leading-tight lowercase text-falla-ink transition-colors group-hover:text-falla-fire-ink md:text-3xl">
                                 {event.title}
                               </h3>
-                              {event.isLive && (
-                                <span className="flex items-center gap-1.5 rounded-md border border-falla-fire/20 bg-falla-fire/10 px-2 py-0.5 text-[8px] font-black uppercase tracking-widest text-falla-fire-ink">
+                              {live && (
+                                <span className="mt-0.5 flex shrink-0 items-center gap-1.5 rounded-md border border-falla-fire/20 md:mt-0 bg-falla-fire/10 px-2 py-0.5 text-[8px] font-black uppercase tracking-widest text-falla-fire-ink">
                                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-falla-fire" />
                                   Live
                                 </span>
@@ -860,7 +876,7 @@ export default function SchedulePage() {
                             </div>
                           </div>
 
-                          <CaretRight size={24} weight="bold" className="shrink-0 text-falla-fire-ink opacity-40 transition-opacity group-hover:opacity-100" />
+                          <CaretRight size={24} weight="bold" className="hidden shrink-0 sm:block text-falla-fire-ink opacity-40 transition-opacity group-hover:opacity-100" />
                         </button>
 
                         <Button
@@ -870,14 +886,15 @@ export default function SchedulePage() {
                           aria-label={savedEventIds.includes(event.id) ? `Remove ${event.title} from My Plan` : `Add ${event.title} to My Plan`}
                           aria-pressed={savedEventIds.includes(event.id)}
                           title={savedEventIds.includes(event.id) ? "Remove from My Plan" : "Add to My Plan"}
-                          className="mr-3 h-11 w-11 shrink-0 text-falla-fire-ink hover:bg-falla-fire/10"
+                          className="mr-1 h-11 w-11 shrink-0 text-falla-fire-ink hover:bg-falla-fire/10 md:mr-3"
                           onClick={() => handleToggleSaved(event.id)}
                         >
                           <BookmarkSimple size={18} weight={savedEventIds.includes(event.id) ? "fill" : "bold"} />
                         </Button>
                       </div>
                     </motion.div>
-                  ))}
+                    );
+                  })}
                 </div>
               ))}
             </motion.div>
