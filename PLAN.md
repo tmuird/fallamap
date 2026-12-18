@@ -149,3 +149,16 @@ deploys with documented env vars. Product direction: white-label event social ne
 - 01:15 — PLAN.md, AGENTS.md, .env/.env.example created; branch `overnight-polish` cut | build passes on unmodified main snapshot | audit in flight
 
 - 2026-12-18 — Liquid-glass pass + dep refresh. Added `.glass`/`.glass-inset` (globals.css), applied to navbar, offline banner (now a compact pill, no longer flush under the navbar), map search panel (filters one scrollable row), countdown (compact on mobile), theme/menu/avatar buttons; global `shadow-solid*`/`soft-shadow*` are now soft diffuse shadows. In-range `npm update`; Clerk held at `~6.0.1` (6.22 removes `baseTheme`/`colorText`). Verified: build, lint, 45 tests, 8 routes × 390/1440 px — zero overflow, zero page errors; map screenshots light/dark/mobile/desktop. Remaining: other pages still use 2px ink-border cards (not yet converted); map markers rendered white in headless Chromium vs orange on device — not investigated; Supabase still NXDOMAIN (user decision).
+
+- 2026-12-18 (cont.) — Bugs found and fixed while testing mobile + desktop:
+  (1) map showed only the 5 hubs for ~8s: supabase-js 2.120 retries failed reads with backoff, and the map waited for the DB before falling back — now seeded from bundled data; useCommunityContent skips reads while offline (drawer sat in loading 8–16s) and drops late results for a previous target;
+  (2) schedule LIVE badge was a hardcoded `isLive:true` (showed LIVE in December) — now computed from date/time/zone, optional `durationMinutes`;
+  (3) map countdown counted to 14:00 every day of the year — now before-festival (with days) / during only; live title said "nit del foc" for the mascletà;
+  (4) hero pill "La Plantà in progress" permanent — now before/during/after from programme dates;
+  (5) schedule opened on hardcoded `mar-19` — now today's day, else the first;
+  (6) schedule titles truncated to 1–2 chars at 390px; floating countdown covered the bookmark buttons on phones — fixed (countdown floats only over the map on phones);
+  (7) contact inputs had a 5% border (invisible fields), auth input 20% — now 50% (~3.3:1, WCAG 1.4.11).
+  Glass styling carried through every page (2px ink outlines → 1px hairlines). Deleted dead LoginForm/SignupForm.
+  Verified: build, lint, 50 tests (new event-time.test.mjs), audit:ui 0/54, audit:ux 0/18, real-Chromium checks with a faked clock for before/during/after, marker → drawer open/close ×3 at 390 + 1440 (URL cleared, body pointer-events auto, 85 markers kept, search works).
+  Note: commit 97d0abe does not build on its own (its SchedulePage half landed in 6b6b82f); every commit from 6b6b82f builds.
+  Still open: Supabase NXDOMAIN (user decision); signed-in flows unverified; not tested on real iOS Safari/touch (headless Chromium only); `npx playwright install` hangs on this machine — audits run via CHROMIUM_PATH on cached Chromium 1259.
