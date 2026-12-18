@@ -389,7 +389,7 @@ function defectsOf(result, width, tapMin) {
 }
 
 async function main() {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
   const report = [];
   let failures = 0;
   let total = 0;

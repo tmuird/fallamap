@@ -372,7 +372,7 @@ const DIM = "\u001b[2m";
 const RESET = "\u001b[0m";
 
 async function main() {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
   const report = [];
   let failures = 0;
 
